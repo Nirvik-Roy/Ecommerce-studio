@@ -1,0 +1,62 @@
+.avcon_shell {
+  padding: 60px 0 100px;
+}
+
+.avcon_title {
+  font-size: 68px;
+  margin-bottom: 10px;
+}
+
+.avcon_subtitle {
+  font-size: 22px;
+  color: var(--text-secondary);
+  margin-bottom: 36px;
+}
+
+.avcon_grid {
+  display: grid;
+  grid-template-columns: 1.3fr 0.7fr;
+  gap: 30px;
+}
+
+.avcon_form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.avcon_form input,
+.avcon_form textarea {
+  padding: 16px 18px;
+  border: 1px solid var(--border-medium);
+  border-radius: var(--radius-md);
+  background-color: transparent;
+  color: var(--text-primary);
+  font-size: 20px;
+  resize: vertical;
+}
+
+.avcon_form button {
+  padding: 16px;
+  border-radius: var(--radius-full);
+  background-color: var(--accent-primary);
+  color: #ffffff;
+  font-size: 22px;
+  font-weight: 600;
+}
+
+.avcon_info {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.avcon_info h4 {
+  font-size: 22px;
+  margin-bottom: 4px;
+}
+
+.avcon_info p {
+  font-size: 20px;
+  color: var(--text-secondary);
+}

@@ -1,0 +1,31 @@
+.avtesti_shell {
+  padding: 120px 0;
+  background-color: var(--bg-secondary);
+}
+
+.avtesti_inner {
+  text-align: center;
+}
+
+.avtesti_kicker {
+  color: var(--accent-primary);
+  font-size: 22px;
+}
+
+.avtesti_quote {
+  font-size: 62px;
+  line-height: 1.05;
+  max-width: 1000px;
+  margin: 20px auto;
+}
+
+.avtesti_source {
+  font-size: 24px;
+  color: var(--text-tertiary);
+}
+
+@media (max-width: 768px) {
+  .avtesti_quote {
+    font-size: 38px;
+  }
+}

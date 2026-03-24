@@ -1,0 +1,44 @@
+.avfaq_shell {
+  padding: 60px 0 100px;
+}
+
+.avfaq_title {
+  font-size: 64px;
+  margin-bottom: 32px;
+}
+
+.avfaq_list {
+  max-width: 800px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.avfaq_item {
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-lg);
+  padding: 20px 24px;
+  cursor: pointer;
+  background-color: var(--bg-card);
+}
+
+.avfaq_question {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.avfaq_question h3 {
+  font-size: 24px;
+}
+
+.avfaq_question i {
+  color: var(--accent-primary);
+}
+
+.avfaq_answer {
+  margin-top: 12px;
+  font-size: 20px;
+  color: var(--text-secondary);
+  line-height: 1.6;
+}

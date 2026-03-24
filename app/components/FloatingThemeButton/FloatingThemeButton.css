@@ -1,0 +1,21 @@
+.avfloat_btn {
+  position: fixed;
+  bottom: 28px;
+  right: 28px;
+  z-index: 1100;
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  background-color: var(--accent-primary);
+  color: #ffffff;
+  font-size: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: var(--shadow-md);
+}
+
+.avfloat_btn:hover {
+  transform: scale(1.1);
+  box-shadow: var(--shadow-glow);
+}

@@ -1,0 +1,24 @@
+.avlegal_shell {
+  padding: 60px 0 100px;
+}
+
+.avlegal_title {
+  font-size: 64px;
+  margin-bottom: 28px;
+}
+
+.avlegal_body {
+  max-width: 800px;
+}
+
+.avlegal_body h3 {
+  font-size: 30px;
+  margin: 28px 0 10px;
+}
+
+.avlegal_body p {
+  font-size: 22px;
+  color: var(--text-secondary);
+  line-height: 1.7;
+  margin-bottom: 14px;
+}
