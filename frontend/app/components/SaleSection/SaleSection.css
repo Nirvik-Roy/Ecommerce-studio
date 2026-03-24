@@ -1,0 +1,188 @@
+.avsale_shell {
+  padding: 100px 0;
+}
+
+/* ==========================================
+   SECTION HEADER
+   ========================================== */
+
+.avsale_header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  margin-bottom: 36px;
+}
+
+.avsale_kicker {
+  color: var(--sale-color);
+  font-size: 20px;
+  display: block;
+  margin-bottom: 10px;
+}
+
+.avsale_title {
+  font-size: clamp(44px, 5vw, 64px);
+  line-height: 0.92;
+}
+
+.avsale_view_all {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--accent-primary);
+  font-size: 20px;
+  padding-bottom: 4px;
+  border-bottom: 1px solid var(--accent-primary);
+}
+
+/* ==========================================
+   BORDERLESS CARD GRID
+   ========================================== */
+
+.avsale_grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 4px;
+}
+
+.avsale_card {
+  display: block;
+  background: none;
+  border: none;
+  border-radius: 0;
+  overflow: visible;
+}
+
+.avsale_card:hover {
+  transform: none;
+  box-shadow: none;
+}
+
+/* ==========================================
+   IMAGE — DOMINANT, NO RADIUS
+   ========================================== */
+
+.avsale_card_img_wrap {
+  position: relative;
+  overflow: hidden;
+  height: 520px;
+  border-radius: 6px;
+}
+
+.avsale_card_img_wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  will-change: transform;
+  transition: transform 0.6s cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.avsale_card:hover .avsale_card_img_wrap img {
+  transform: scale(1.04);
+}
+
+/* ==========================================
+   SALE BADGE — CLEAN ROUNDED
+   ========================================== */
+
+.avsale_badge {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  padding: 5px 12px;
+  border-radius: var(--radius-sm);
+  background-color: var(--sale-color);
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+/* ==========================================
+   INFO — MINIMAL SPACING
+   ========================================== */
+
+.avsale_card_info {
+  padding: 14px 2px 0;
+}
+
+.avsale_card_info h3 {
+  font-size: 22px;
+  margin-bottom: 6px;
+  font-weight: 400;
+}
+
+/* ==========================================
+   PRICE ROW
+   ========================================== */
+
+.avsale_price_row {
+  display: flex;
+  gap: 8px;
+  align-items: baseline;
+}
+
+.avsale_old {
+  text-decoration: line-through;
+  color: var(--text-tertiary);
+  font-size: 16px;
+}
+
+.avsale_now {
+  color: var(--sale-color);
+  font-size: 20px;
+  font-weight: 500;
+}
+
+/* ==========================================
+   RESPONSIVE
+   ========================================== */
+
+@media (max-width: 1000px) {
+  .avsale_grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .avsale_card_img_wrap {
+    height: 400px;
+  }
+}
+
+@media (max-width: 600px) {
+  .avsale_grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 6px;
+  }
+
+  .avsale_card_img_wrap {
+    height: 300px;
+  }
+
+  .avsale_card_info h3 {
+    font-size: 18px;
+  }
+
+  .avsale_old {
+    font-size: 14px;
+  }
+
+  .avsale_now {
+    font-size: 18px;
+  }
+
+  .avsale_header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+  }
+}
+
+/* ==========================================
+   REDUCED MOTION
+   ========================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .avsale_card_img_wrap img {
+    transition: none;
+  }
+}

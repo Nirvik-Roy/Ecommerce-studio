@@ -1,0 +1,200 @@
+.avset_section {
+  background-color: var(--bg-card-solid);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border-light);
+  padding: 24px;
+  margin-bottom: 16px;
+}
+
+.avset_section_title {
+  font-size: 22px;
+  font-weight: 500;
+  margin-bottom: 20px;
+}
+
+.avset_form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.avset_row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.avset_field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.avset_field label {
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--text-primary);
+}
+
+.avset_field input,
+.avset_field textarea {
+  padding: 12px 14px;
+  border: 1px solid var(--border-medium);
+  border-radius: var(--radius-md);
+  background-color: transparent;
+  color: var(--text-primary);
+  font-size: 16px;
+  transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.avset_field input:focus,
+.avset_field textarea:focus {
+  border-color: var(--accent-primary);
+  box-shadow: 0 0 0 3px var(--accent-glow);
+  outline: none;
+}
+
+.avset_field textarea {
+  resize: vertical;
+}
+
+/* ==========================================
+   LOGO UPLOAD
+   ========================================== */
+
+.avset_logo_upload {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.avset_logo_placeholder {
+  width: 64px;
+  height: 64px;
+  border-radius: var(--radius-lg);
+  background-color: var(--bg-secondary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-tertiary);
+  font-size: 24px;
+}
+
+.avset_upload_btn {
+  padding: 10px 20px;
+  border-radius: var(--radius-full);
+  border: 1px solid var(--border-medium);
+  background: transparent;
+  color: var(--text-secondary);
+  font-size: 15px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.avset_upload_btn:hover {
+  border-color: var(--accent-primary);
+  color: var(--accent-primary);
+}
+
+/* ==========================================
+   TOGGLE SWITCHES
+   ========================================== */
+
+.avset_toggles {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.avset_toggle_row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--border-light);
+}
+
+.avset_toggle_row:last-child {
+  border-bottom: none;
+}
+
+.avset_toggle_label {
+  font-size: 16px;
+  font-weight: 500;
+  color: var(--text-primary);
+  margin-bottom: 2px;
+}
+
+.avset_toggle_desc {
+  font-size: 14px;
+  color: var(--text-tertiary);
+}
+
+.avset_toggle {
+  width: 48px;
+  height: 26px;
+  border-radius: 13px;
+  border: none;
+  background-color: var(--border-medium);
+  position: relative;
+  cursor: pointer;
+  transition: background-color 0.25s ease;
+  flex-shrink: 0;
+}
+
+.avset_toggle_on {
+  background-color: var(--accent-primary);
+}
+
+.avset_toggle_knob {
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background-color: #ffffff;
+  transition: transform 0.25s ease;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.15);
+}
+
+.avset_toggle_on .avset_toggle_knob {
+  transform: translateX(22px);
+}
+
+/* ==========================================
+   SAVE
+   ========================================== */
+
+.avset_actions {
+  margin-top: 8px;
+}
+
+.avset_save_btn {
+  padding: 14px 32px;
+  border-radius: var(--radius-full);
+  background-color: var(--accent-primary);
+  color: #ffffff;
+  font-size: 17px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.3s ease, transform 0.15s ease;
+}
+
+.avset_save_btn:hover {
+  background-color: var(--accent-secondary);
+}
+
+.avset_save_btn:active {
+  transform: scale(0.97);
+}
+
+/* ==========================================
+   RESPONSIVE
+   ========================================== */
+
+@media (max-width: 600px) {
+  .avset_row {
+    grid-template-columns: 1fr;
+  }
+}

@@ -1,0 +1,184 @@
+.avadd_section {
+  background-color: var(--bg-card-solid);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border-light);
+  margin-bottom: 16px;
+  overflow: hidden;
+}
+
+.avadd_section_header {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 24px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: var(--text-primary);
+}
+
+.avadd_section_header h3 {
+  font-size: 20px;
+  font-weight: 500;
+}
+
+.avadd_section_header i {
+  color: var(--text-tertiary);
+  font-size: 14px;
+  transition: transform 0.2s ease;
+}
+
+.avadd_section_body {
+  padding: 0 24px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.avadd_row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.avadd_field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.avadd_field label {
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--text-primary);
+}
+
+.avadd_field input,
+.avadd_field textarea,
+.avadd_field select {
+  padding: 12px 14px;
+  border: 1px solid var(--border-medium);
+  border-radius: var(--radius-md);
+  background-color: transparent;
+  color: var(--text-primary);
+  font-size: 16px;
+  transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.avadd_field input:focus,
+.avadd_field textarea:focus,
+.avadd_field select:focus {
+  border-color: var(--accent-primary);
+  box-shadow: 0 0 0 3px var(--accent-glow);
+  outline: none;
+}
+
+.avadd_field textarea {
+  resize: vertical;
+}
+
+.avadd_field select {
+  cursor: pointer;
+}
+
+/* ==========================================
+   DROPZONE
+   ========================================== */
+
+.avadd_dropzone {
+  border: 2px dashed var(--border-medium);
+  border-radius: var(--radius-lg);
+  padding: 48px;
+  text-align: center;
+  cursor: pointer;
+  transition: border-color 0.25s ease, background-color 0.25s ease;
+}
+
+.avadd_dropzone:hover {
+  border-color: var(--accent-primary);
+  background-color: var(--accent-glow);
+}
+
+.avadd_dropzone i {
+  font-size: 40px;
+  color: var(--text-tertiary);
+  margin-bottom: 12px;
+  display: block;
+}
+
+.avadd_dropzone p {
+  font-size: 17px;
+  color: var(--text-secondary);
+  margin-bottom: 4px;
+}
+
+.avadd_dropzone span {
+  font-size: 14px;
+  color: var(--text-tertiary);
+}
+
+/* ==========================================
+   ACTIONS
+   ========================================== */
+
+.avadd_actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  margin-top: 8px;
+}
+
+.avadd_cancel {
+  padding: 14px 28px;
+  border-radius: var(--radius-full);
+  border: 1px solid var(--border-medium);
+  background: transparent;
+  color: var(--text-secondary);
+  font-size: 17px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.avadd_cancel:hover {
+  border-color: var(--text-secondary);
+}
+
+.avadd_submit {
+  padding: 14px 28px;
+  border-radius: var(--radius-full);
+  background-color: var(--accent-primary);
+  color: #ffffff;
+  font-size: 17px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.3s ease, transform 0.15s ease;
+}
+
+.avadd_submit:hover {
+  background-color: var(--accent-secondary);
+}
+
+.avadd_submit:active {
+  transform: scale(0.97);
+}
+
+/* ==========================================
+   RESPONSIVE
+   ========================================== */
+
+@media (max-width: 600px) {
+  .avadd_row {
+    grid-template-columns: 1fr;
+  }
+
+  .avadd_actions {
+    flex-direction: column;
+  }
+
+  .avadd_cancel,
+  .avadd_submit {
+    width: 100%;
+    text-align: center;
+  }
+}

@@ -1,0 +1,148 @@
+.avbrand_shell {
+  padding: 100px 0 120px;
+  background-color: var(--bg-secondary);
+}
+
+/* ==========================================
+   SECTION HEADER
+   ========================================== */
+
+.avbrand_header {
+  margin-bottom: 48px;
+}
+
+.avbrand_kicker {
+  color: var(--accent-primary);
+  font-size: 20px;
+  display: block;
+  margin-bottom: 14px;
+}
+
+.avbrand_title {
+  font-size: clamp(44px, 5vw, 64px);
+  line-height: 0.92;
+  max-width: 700px;
+}
+
+/* ==========================================
+   BRAND ROW — EDGE FADE WRAPPER
+   ========================================== */
+
+.avbrand_row_wrap {
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent 0%,
+    black 6%,
+    black 94%,
+    transparent 100%
+  );
+  mask-image: linear-gradient(
+    to right,
+    transparent 0%,
+    black 6%,
+    black 94%,
+    transparent 100%
+  );
+  overflow: hidden;
+}
+
+/* ==========================================
+   BRAND ROW — FLEX HORIZONTAL
+   ========================================== */
+
+.avbrand_row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: clamp(24px, 3vw, 48px);
+  padding: 12px 0;
+}
+
+/* ==========================================
+   BRAND NAME — PURE TYPOGRAPHY
+   ========================================== */
+
+.avbrand_name {
+  display: inline-flex;
+  align-items: center;
+  gap: clamp(18px, 2.5vw, 36px);
+  font-size: clamp(22px, 2.8vw, 40px);
+  line-height: 1.2;
+  color: var(--text-secondary);
+  white-space: nowrap;
+  cursor: default;
+  transition: color 0.3s ease, transform 0.3s ease;
+}
+
+.avbrand_name:hover {
+  color: var(--accent-primary);
+  transform: scale(1.03);
+}
+
+/* ==========================================
+   DOT DIVIDER
+   ========================================== */
+
+.avbrand_dot {
+  font-size: clamp(18px, 2vw, 28px);
+  color: var(--text-tertiary);
+  user-select: none;
+  font-style: normal;
+  font-weight: 400;
+  opacity: 0.5;
+}
+
+/* ==========================================
+   RESPONSIVE — TABLET
+   ========================================== */
+
+@media (max-width: 1024px) {
+  .avbrand_row {
+    gap: clamp(20px, 2.5vw, 36px);
+  }
+
+  .avbrand_name {
+    font-size: clamp(20px, 2.4vw, 32px);
+  }
+}
+
+/* ==========================================
+   RESPONSIVE — MOBILE
+   ========================================== */
+
+@media (max-width: 600px) {
+  .avbrand_row {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 20px;
+  }
+
+  .avbrand_name {
+    font-size: 28px;
+  }
+
+  .avbrand_dot {
+    display: none;
+  }
+
+  .avbrand_name::before {
+    content: "·";
+    font-size: 24px;
+    color: var(--text-tertiary);
+    opacity: 0.5;
+    margin-right: 16px;
+    font-style: normal;
+  }
+}
+
+/* ==========================================
+   REDUCED MOTION
+   ========================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .avbrand_name {
+    transition: none;
+    transform: none;
+  }
+}

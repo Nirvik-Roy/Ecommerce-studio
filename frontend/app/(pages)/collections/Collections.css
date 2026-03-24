@@ -1,0 +1,409 @@
+/* ==========================================
+   COLLECTIONS HERO
+   ========================================== */
+
+.avcoll_hero {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 120px 24px 80px;
+  position: relative;
+  overflow: hidden;
+}
+
+.avcoll_hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    ellipse 80% 50% at 50% 40%,
+    var(--accent-glow) 0%,
+    transparent 70%
+  );
+  pointer-events: none;
+}
+
+.avcoll_hero_inner {
+  position: relative;
+  z-index: 1;
+}
+
+.avcoll_hero_kicker {
+  font-size: 22px;
+  color: var(--accent-primary);
+  display: block;
+  margin-bottom: 18px;
+  opacity: 0;
+  transform: translateY(20px);
+  animation: avcoll_fade_up 0.8s ease 0.2s forwards;
+}
+
+.avcoll_hero_title {
+  font-size: clamp(72px, 10vw, 160px);
+  line-height: 0.9;
+  margin-bottom: 28px;
+  opacity: 0;
+  transform: translateY(30px);
+  animation: avcoll_fade_up 0.9s ease 0.4s forwards;
+}
+
+.avcoll_hero_sub {
+  max-width: 560px;
+  margin: 0 auto 48px;
+  font-size: 20px;
+  line-height: 1.55;
+  color: var(--text-secondary);
+  opacity: 0;
+  transform: translateY(20px);
+  animation: avcoll_fade_up 0.8s ease 0.6s forwards;
+}
+
+.avcoll_hero_scroll {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  opacity: 0;
+  animation: avcoll_fade_up 0.8s ease 0.9s forwards;
+}
+
+.avcoll_hero_line {
+  width: 1px;
+  height: 48px;
+  background: var(--border-medium);
+  animation: avcoll_pulse_line 2s ease infinite;
+}
+
+.avcoll_hero_scroll span {
+  font-size: 13px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-tertiary);
+}
+
+/* ==========================================
+   PARALLAX SECTION WRAPPER
+   ========================================== */
+
+.avcoll_parallax_wrap {
+  position: relative;
+  min-height: 200vh;
+  overflow: hidden;
+}
+
+/* ==========================================
+   STICKY BACKGROUND IMAGE
+   ========================================== */
+
+.avcoll_sticky_img {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  width: 100%;
+  z-index: 0;
+}
+
+.avcoll_sticky_img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  will-change: transform;
+  transition: transform 0.6s cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.avcoll_parallax_wrap:hover .avcoll_sticky_img img {
+  transform: scale(1.02);
+}
+
+.avcoll_img_overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to top,
+    rgba(10, 8, 6, 0.82) 0%,
+    rgba(10, 8, 6, 0.35) 40%,
+    rgba(10, 8, 6, 0.15) 70%,
+    rgba(10, 8, 6, 0.08) 100%
+  );
+  pointer-events: none;
+}
+
+/* ==========================================
+   CONTENT OVERLAY
+   ========================================== */
+
+.avcoll_content {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 2;
+  padding: 0 8% 80px;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+}
+
+.avcoll_content_center {
+  align-items: center;
+  text-align: center;
+}
+
+.avcoll_content_center .avcoll_subtitle {
+  max-width: 500px;
+}
+
+/* ==========================================
+   COLLECTION NUMBER
+   ========================================== */
+
+.avcoll_number {
+  font-family: "Epilogue", sans-serif;
+  font-size: clamp(80px, 12vw, 180px);
+  font-weight: 100;
+  line-height: 1;
+  color: rgba(255, 255, 255, 0.06);
+  letter-spacing: -0.04em;
+  margin-bottom: -20px;
+  user-select: none;
+  opacity: 0;
+  transform: translateY(40px);
+  transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+/* ==========================================
+   COLLECTION TITLE
+   ========================================== */
+
+.avcoll_title {
+  font-size: clamp(48px, 7vw, 96px);
+  line-height: 0.92;
+  color: #ffffff;
+  max-width: 800px;
+  margin-bottom: 16px;
+  opacity: 0;
+  transform: translateY(40px);
+  transition: opacity 0.7s ease 0.1s, transform 0.7s cubic-bezier(0.23, 1, 0.32, 1) 0.1s;
+}
+
+/* ==========================================
+   COLLECTION SUBTITLE
+   ========================================== */
+
+.avcoll_subtitle {
+  font-size: 20px;
+  line-height: 1.5;
+  color: rgba(255, 255, 255, 0.65);
+  max-width: 480px;
+  margin-bottom: 28px;
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.7s ease 0.2s, transform 0.7s cubic-bezier(0.23, 1, 0.32, 1) 0.2s;
+}
+
+/* ==========================================
+   COLLECTION CTA
+   ========================================== */
+
+.avcoll_cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 28px;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  color: #ffffff;
+  border-radius: var(--radius-full);
+  font-size: 17px;
+  font-weight: 500;
+  backdrop-filter: blur(8px);
+  background: rgba(255, 255, 255, 0.05);
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.6s ease 0.3s, transform 0.6s cubic-bezier(0.23, 1, 0.32, 1) 0.3s,
+    background 0.3s ease, border-color 0.3s ease;
+}
+
+.avcoll_cta:hover {
+  background: rgba(255, 255, 255, 0.12);
+  border-color: rgba(255, 255, 255, 0.5);
+}
+
+.avcoll_cta i {
+  font-size: 14px;
+  transition: transform 0.3s ease;
+}
+
+.avcoll_cta:hover i {
+  transform: translateX(4px);
+}
+
+/* ==========================================
+   SCROLL-TRIGGERED VISIBILITY
+   ========================================== */
+
+.avcoll_visible .avcoll_number {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.avcoll_visible .avcoll_title {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.avcoll_visible .avcoll_subtitle {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.avcoll_visible .avcoll_cta {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ==========================================
+   ANIMATIONS
+   ========================================== */
+
+@keyframes avcoll_fade_up {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes avcoll_pulse_line {
+  0%,
+  100% {
+    opacity: 0.3;
+    transform: scaleY(0.6);
+  }
+  50% {
+    opacity: 1;
+    transform: scaleY(1);
+  }
+}
+
+/* ==========================================
+   REDUCED MOTION
+   ========================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .avcoll_hero_kicker,
+  .avcoll_hero_title,
+  .avcoll_hero_sub,
+  .avcoll_hero_scroll {
+    animation: none;
+    opacity: 1;
+    transform: none;
+  }
+
+  .avcoll_number,
+  .avcoll_title,
+  .avcoll_subtitle,
+  .avcoll_cta {
+    transition: none;
+    opacity: 1;
+    transform: none;
+  }
+
+  .avcoll_hero_line {
+    animation: none;
+  }
+
+  .avcoll_sticky_img img {
+    transition: none;
+  }
+}
+
+/* ==========================================
+   MOBILE — FALLBACK TO STACKED CARDS
+   ========================================== */
+
+@media (max-width: 768px) {
+  .avcoll_hero {
+    min-height: 80vh;
+    padding: 100px 20px 60px;
+  }
+
+  .avcoll_hero_title {
+    font-size: 64px;
+  }
+
+  .avcoll_hero_sub {
+    font-size: 18px;
+  }
+
+  .avcoll_parallax_wrap {
+    min-height: 100vh;
+  }
+
+  .avcoll_sticky_img {
+    position: relative;
+    height: 70vh;
+  }
+
+  .avcoll_content {
+    position: relative;
+    min-height: auto;
+    padding: 32px 24px 60px;
+    background: var(--bg-primary);
+  }
+
+  .avcoll_number {
+    font-size: 80px;
+    color: var(--text-tertiary);
+    opacity: 0.15;
+    margin-bottom: -10px;
+  }
+
+  .avcoll_visible .avcoll_number {
+    opacity: 0.15;
+  }
+
+  .avcoll_title {
+    font-size: 48px;
+    color: var(--text-primary);
+  }
+
+  .avcoll_subtitle {
+    color: var(--text-secondary);
+  }
+
+  .avcoll_cta {
+    border-color: var(--border-medium);
+    color: var(--text-primary);
+    background: var(--bg-card);
+  }
+
+  .avcoll_cta:hover {
+    background: var(--bg-card-solid);
+    border-color: var(--border-accent);
+  }
+
+  .avcoll_img_overlay {
+    background: linear-gradient(
+      to top,
+      rgba(10, 8, 6, 0.65) 0%,
+      rgba(10, 8, 6, 0.1) 60%,
+      transparent 100%
+    );
+  }
+}
+
+@media (max-width: 480px) {
+  .avcoll_hero_title {
+    font-size: 48px;
+  }
+
+  .avcoll_title {
+    font-size: 38px;
+  }
+
+  .avcoll_number {
+    font-size: 60px;
+  }
+}

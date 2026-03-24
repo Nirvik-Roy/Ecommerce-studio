@@ -1,0 +1,280 @@
+/* ==========================================
+   SELLER AUTH — CENTERED FORM
+   ========================================== */
+
+.avsell_auth_shell {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 32px 24px;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Animated mesh gradient background */
+.avsell_auth_bg {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(
+    135deg,
+    var(--bg-primary) 0%,
+    var(--bg-secondary) 25%,
+    var(--bg-tertiary) 50%,
+    var(--bg-secondary) 75%,
+    var(--bg-primary) 100%
+  );
+  background-size: 200% 200%;
+  animation: meshGradient 12s ease infinite;
+}
+
+.avsell_auth_card {
+  width: 100%;
+  max-width: 440px;
+  padding: 40px 36px;
+  background-color: var(--bg-card-solid);
+  border-radius: var(--radius-xl);
+  box-shadow: 0 4px 40px rgba(0, 0, 0, 0.06);
+}
+
+/* ==========================================
+   HEADER
+   ========================================== */
+
+.avsell_auth_header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 28px;
+}
+
+.avsell_auth_logo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.avsell_auth_logo_icon {
+  color: var(--accent-primary);
+  font-size: 20px;
+}
+
+.avsell_auth_tag {
+  font-size: 13px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent-primary);
+  padding: 4px 12px;
+  border: 1px solid var(--border-accent);
+  border-radius: var(--radius-full);
+}
+
+/* ==========================================
+   TITLE / SUBTITLE
+   ========================================== */
+
+.avsell_auth_title {
+  font-size: 40px;
+  line-height: 1;
+  margin-bottom: 10px;
+}
+
+.avsell_auth_subtitle {
+  font-size: 17px;
+  color: var(--text-secondary);
+  line-height: 1.5;
+  margin-bottom: 28px;
+}
+
+/* ==========================================
+   ERROR
+   ========================================== */
+
+.avsell_auth_error {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 16px;
+  border-radius: var(--radius-md);
+  background-color: rgba(184, 69, 58, 0.08);
+  color: var(--danger);
+  font-size: 16px;
+  margin-bottom: 20px;
+}
+
+/* ==========================================
+   FORM
+   ========================================== */
+
+.avsell_auth_form {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.avsell_auth_field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.avsell_auth_field label {
+  font-size: 16px;
+  color: var(--text-primary);
+  font-weight: 500;
+}
+
+.avsell_auth_input_wrap {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border: 1px solid var(--border-medium);
+  border-radius: var(--radius-md);
+  padding: 0 14px;
+  transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.avsell_auth_input_wrap:focus-within {
+  border-color: var(--accent-primary);
+  box-shadow: 0 0 0 3px var(--accent-glow);
+}
+
+.avsell_auth_input_wrap i {
+  color: var(--text-tertiary);
+  font-size: 16px;
+  flex-shrink: 0;
+  transition: color 0.25s ease;
+}
+
+.avsell_auth_input_wrap:focus-within i {
+  color: var(--accent-primary);
+}
+
+.avsell_auth_input_wrap input {
+  flex: 1;
+  padding: 14px 0;
+  background-color: transparent;
+  color: var(--text-primary);
+  font-size: 17px;
+}
+
+.avsell_auth_input_wrap input::placeholder {
+  color: var(--text-tertiary);
+}
+
+.avsell_auth_eye {
+  background: none;
+  color: var(--text-tertiary);
+  font-size: 16px;
+  padding: 0;
+  cursor: pointer;
+  transition: color 0.2s ease;
+}
+
+.avsell_auth_eye:hover {
+  color: var(--accent-primary);
+}
+
+/* ==========================================
+   EXTRAS
+   ========================================== */
+
+.avsell_auth_extras {
+  text-align: right;
+}
+
+.avsell_auth_extras a {
+  font-size: 15px;
+  color: var(--accent-primary);
+  transition: opacity 0.2s ease;
+}
+
+.avsell_auth_extras a:hover {
+  opacity: 0.8;
+}
+
+/* ==========================================
+   SUBMIT
+   ========================================== */
+
+.avsell_auth_submit {
+  width: 100%;
+  padding: 16px;
+  border-radius: var(--radius-full);
+  background-color: var(--accent-primary);
+  color: #ffffff;
+  font-size: 19px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.3s ease, transform 0.15s ease;
+}
+
+.avsell_auth_submit:hover {
+  background-color: var(--accent-secondary);
+}
+
+.avsell_auth_submit:active {
+  transform: scale(0.97);
+}
+
+/* ==========================================
+   FOOTER LINKS
+   ========================================== */
+
+.avsell_auth_footer {
+  text-align: center;
+  margin-top: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.avsell_auth_footer p {
+  font-size: 16px;
+  color: var(--text-secondary);
+}
+
+.avsell_auth_link {
+  color: var(--accent-primary);
+  font-weight: 500;
+  transition: opacity 0.2s ease;
+}
+
+.avsell_auth_link:hover {
+  opacity: 0.8;
+}
+
+/* ==========================================
+   RESPONSIVE
+   ========================================== */
+
+@media (max-width: 500px) {
+  .avsell_auth_card {
+    padding: 28px 22px;
+  }
+
+  .avsell_auth_title {
+    font-size: 32px;
+  }
+}
+
+/* ==========================================
+   REDUCED MOTION
+   ========================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .avsell_auth_bg {
+    animation: none;
+  }
+
+  .avsell_auth_input_wrap,
+  .avsell_auth_submit,
+  .avsell_auth_eye,
+  .avsell_auth_link {
+    transition: none;
+  }
+}

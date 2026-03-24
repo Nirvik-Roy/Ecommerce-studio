@@ -1,36 +1,70 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Ecommerce Studio
+
+A monorepo containing both frontend and backend for the Ecommerce Studio application.
+
+## Project Structure
+
+```
+ecommerce-studio/
+├── frontend/          # Next.js frontend application
+│   ├── app/          # Next.js app router pages
+│   ├── components/   # React components
+│   ├── public/      # Static assets
+│   └── package.json # Frontend dependencies
+│
+├── backend/          # Django REST API backend
+│   ├── apps/        # Django apps (users, products, orders, cart, wishlist)
+│   ├── config/      # Django project settings
+│   ├── media/       # User-uploaded media files
+│   ├── static/      # Static files
+│   ├── requirements/# Python dependencies
+│   └── manage.py    # Django management script
+│
+└── README.md        # This file
+```
 
 ## Getting Started
 
-First, run the development server:
+### Frontend
 
 ```bash
+cd frontend
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+The frontend will start at `http://localhost:3000`
 
-You can start editing the page by modifying `app/page.js`. The page auto-updates as you edit the file.
+### Backend
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+cd backend
 
-## Learn More
+# Create and activate virtual environment
+python -m venv venv
+source venv/bin/activate  # On Windows: venv\Scripts\activate
 
-To learn more about Next.js, take a look at the following resources:
+# Install dependencies
+pip install -r requirements/
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+# Run migrations
+python manage.py migrate
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+# Start development server
+python manage.py runserver
+```
 
-## Deploy on Vercel
+The backend API will be available at `http://localhost:8000`
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+### Using Docker
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+```bash
+cd backend
+docker-compose up --build
+```
+
+## Tech Stack
+
+- **Frontend:** Next.js 16, React 19
+- **Backend:** Django 5, Django REST Framework
+- **Database:** SQLite (development) / PostgreSQL (production)

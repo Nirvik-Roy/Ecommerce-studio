@@ -1,0 +1,42 @@
+.avord_filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+
+.avord_filter_btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 18px;
+  border-radius: var(--radius-full);
+  border: 1px solid var(--border-medium);
+  background: transparent;
+  color: var(--text-secondary);
+  font-size: 15px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.avord_filter_btn:hover {
+  border-color: var(--accent-primary);
+  color: var(--accent-primary);
+}
+
+.avord_filter_active {
+  background-color: var(--accent-primary);
+  color: #ffffff;
+  border-color: var(--accent-primary);
+}
+
+.avord_filter_count {
+  background-color: rgba(255, 255, 255, 0.2);
+  padding: 1px 7px;
+  border-radius: var(--radius-full);
+  font-size: 12px;
+}
+
+.avord_filter_active .avord_filter_count {
+  background-color: rgba(255, 255, 255, 0.25);
+}

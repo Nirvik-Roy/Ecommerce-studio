@@ -1,0 +1,144 @@
+.avhero_shell {
+  position: relative;
+  height: 100vh;
+  min-height: 800px;
+  overflow: hidden;
+}
+
+.avhero_video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.avhero_gradient {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    135deg,
+    rgba(10, 8, 6, 0.75) 0%,
+    rgba(10, 8, 6, 0.35) 50%,
+    rgba(10, 8, 6, 0.15) 100%
+  );
+}
+
+.avhero_content {
+  position: relative;
+  z-index: 2;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding-top: 100px;
+  padding-bottom: 80px;
+}
+
+.avhero_badge {
+  margin-bottom: 24px;
+}
+
+.avhero_badge span {
+  display: inline-block;
+  padding: 10px 22px;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: var(--radius-full);
+  color: rgba(255, 255, 255, 0.85);
+  font-size: 18px;
+  backdrop-filter: blur(10px);
+}
+
+.avhero_title {
+  font-size: 110px;
+  line-height: 0.92;
+  color: #ffffff;
+  max-width: 900px;
+  margin-bottom: 22px;
+}
+
+.avhero_text {
+  max-width: 600px;
+  font-size: 24px;
+  line-height: 1.45;
+  color: rgba(255, 255, 255, 0.78);
+  margin-bottom: 34px;
+}
+
+.avhero_actions {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+}
+
+.avhero_btn_primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 16px 32px;
+  background-color: var(--accent-primary);
+  color: #ffffff;
+  border-radius: var(--radius-full);
+  font-size: 20px;
+  font-weight: 600;
+}
+
+.avhero_btn_primary:hover {
+  background-color: var(--accent-secondary);
+  transform: translateY(-2px);
+}
+
+.avhero_btn_ghost {
+  padding: 16px 28px;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  color: #ffffff;
+  border-radius: var(--radius-full);
+  font-size: 20px;
+}
+
+.avhero_btn_ghost:hover {
+  background-color: rgba(255, 255, 255, 0.1);
+}
+
+.avhero_scroll_hint {
+  position: absolute;
+  bottom: 48px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.avhero_scroll_line {
+  width: 1px;
+  height: 40px;
+  background-color: rgba(255, 255, 255, 0.4);
+  animation: avhero_pulse 2s ease infinite;
+}
+
+@keyframes avhero_pulse {
+  0%,
+  100% {
+    opacity: 0.3;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+.avhero_scroll_hint span {
+  color: rgba(255, 255, 255, 0.5);
+  font-size: 14px;
+}
+
+@media (max-width: 768px) {
+  .avhero_title {
+    font-size: 60px;
+  }
+
+  .avhero_text {
+    font-size: 20px;
+  }
+}

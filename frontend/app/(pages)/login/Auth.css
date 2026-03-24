@@ -1,0 +1,570 @@
+/* ==========================================
+   AUTH — SPLIT-SCREEN LAYOUT
+   ========================================== */
+
+.avauth_shell {
+  min-height: 100vh;
+  display: flex;
+  overflow: hidden;
+}
+
+/* ==========================================
+   LEFT PANEL — DECORATIVE
+   ========================================== */
+
+.avauth_visual {
+  width: 45%;
+  min-height: 100vh;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 48px;
+  background: linear-gradient(
+    135deg,
+    #c0785a 0%,
+    #a35e3f 30%,
+    #8b4f33 60%,
+    #6d3d26 100%
+  );
+}
+
+/* Floating gradient orbs */
+.avauth_orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(60px);
+  opacity: 0.4;
+  pointer-events: none;
+}
+
+.avauth_orb_1 {
+  width: 320px;
+  height: 320px;
+  background: radial-gradient(circle, rgba(224, 169, 138, 0.7), transparent 70%);
+  top: 10%;
+  left: 10%;
+  animation: floatOrb1 18s ease-in-out infinite;
+}
+
+.avauth_orb_2 {
+  width: 240px;
+  height: 240px;
+  background: radial-gradient(circle, rgba(255, 220, 190, 0.6), transparent 70%);
+  top: 50%;
+  right: 15%;
+  animation: floatOrb2 22s ease-in-out infinite;
+}
+
+.avauth_orb_3 {
+  width: 180px;
+  height: 180px;
+  background: radial-gradient(circle, rgba(192, 120, 90, 0.5), transparent 70%);
+  bottom: 20%;
+  left: 30%;
+  animation: floatOrb3 15s ease-in-out infinite;
+}
+
+/* Visual quote */
+.avauth_visual_quote {
+  position: relative;
+  z-index: 2;
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.avauth_visual_quote p {
+  font-family: "Playfair Display", serif;
+  font-style: italic;
+  font-weight: 500;
+  font-size: clamp(28px, 3.5vw, 44px);
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  margin-bottom: 12px;
+}
+
+.avauth_visual_quote span {
+  font-family: "Epilogue", sans-serif;
+  font-style: normal;
+  font-size: 16px;
+  color: rgba(255, 255, 255, 0.5);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+/* Decorative line pattern */
+.avauth_visual::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 59px,
+    rgba(255, 255, 255, 0.03) 59px,
+    rgba(255, 255, 255, 0.03) 60px
+  );
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* ==========================================
+   RIGHT PANEL — FORM
+   ========================================== */
+
+.avauth_form_panel {
+  width: 55%;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 48px;
+  background-color: var(--bg-tertiary);
+}
+
+.avauth_card {
+  width: 100%;
+  max-width: 440px;
+}
+
+.avauth_card_wide {
+  max-width: 520px;
+}
+
+/* ==========================================
+   HEADER
+   ========================================== */
+
+.avauth_header {
+  margin-bottom: 32px;
+}
+
+.avauth_logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: "Epilogue", sans-serif;
+  font-size: 20px;
+  font-weight: 600;
+  color: var(--accent-primary);
+  margin-bottom: 24px;
+}
+
+.avauth_logo_icon {
+  font-size: 22px;
+}
+
+.avauth_title {
+  font-size: clamp(36px, 4vw, 48px);
+  line-height: 1;
+  margin-bottom: 12px;
+}
+
+.avauth_subtitle {
+  font-size: 18px;
+  color: var(--text-secondary);
+  line-height: 1.5;
+}
+
+/* ==========================================
+   ERROR
+   ========================================== */
+
+.avauth_error {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 16px;
+  border-radius: var(--radius-md);
+  background-color: rgba(184, 69, 58, 0.08);
+  color: var(--danger);
+  font-size: 16px;
+  margin-bottom: 20px;
+}
+
+/* ==========================================
+   FORM
+   ========================================== */
+
+.avauth_form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.avauth_row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+
+/* ==========================================
+   FLOATING LABEL INPUT
+   ========================================== */
+
+.avauth_field {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+}
+
+.avauth_field_label {
+  position: absolute;
+  top: 50%;
+  left: 14px;
+  transform: translateY(-50%);
+  font-size: 17px;
+  color: var(--text-tertiary);
+  pointer-events: none;
+  transition: all 0.2s ease;
+  background-color: transparent;
+  padding: 0 4px;
+}
+
+.avauth_input_wrap {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border: 1px solid var(--border-medium);
+  border-radius: var(--radius-md);
+  padding: 0 14px;
+  background-color: transparent;
+  transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.avauth_input_wrap:focus-within {
+  border-color: var(--accent-primary);
+  box-shadow: 0 0 0 3px var(--accent-glow);
+}
+
+.avauth_input_wrap i {
+  color: var(--text-tertiary);
+  font-size: 16px;
+  flex-shrink: 0;
+  transition: color 0.25s ease;
+}
+
+.avauth_input_wrap:focus-within i {
+  color: var(--accent-primary);
+}
+
+.avauth_input_wrap input {
+  flex: 1;
+  padding: 16px 0 8px;
+  background-color: transparent;
+  color: var(--text-primary);
+  font-size: 17px;
+}
+
+.avauth_input_wrap input::placeholder {
+  color: transparent;
+}
+
+/* Float label up when focused or has value */
+.avauth_input_wrap:focus-within ~ .avauth_field_label,
+.avauth_input_wrap input:not(:placeholder-shown) ~ .avauth_field_label {
+  top: 4px;
+  transform: translateY(0);
+  font-size: 12px;
+  color: var(--accent-primary);
+  background-color: var(--bg-tertiary);
+}
+
+/* Alternative: input without icon (label floats above) */
+.avauth_field_input {
+  padding: 16px 14px 8px;
+  border: 1px solid var(--border-medium);
+  border-radius: var(--radius-md);
+  background-color: transparent;
+  color: var(--text-primary);
+  font-size: 17px;
+  transition: border-color 0.25s ease, box-shadow 0.25s ease;
+  width: 100%;
+}
+
+.avauth_field_input::placeholder {
+  color: transparent;
+}
+
+.avauth_field_input:focus {
+  border-color: var(--accent-primary);
+  box-shadow: 0 0 0 3px var(--accent-glow);
+  outline: none;
+}
+
+.avauth_field_input:focus ~ .avauth_field_label,
+.avauth_field_input:not(:placeholder-shown) ~ .avauth_field_label {
+  top: 4px;
+  transform: translateY(0);
+  font-size: 12px;
+  color: var(--accent-primary);
+  background-color: var(--bg-tertiary);
+}
+
+/* ==========================================
+   PASSWORD TOGGLE
+   ========================================== */
+
+.avauth_eye_btn {
+  background: none;
+  color: var(--text-tertiary);
+  font-size: 16px;
+  padding: 0;
+  cursor: pointer;
+  transition: color 0.2s ease;
+}
+
+.avauth_eye_btn:hover {
+  color: var(--accent-primary);
+}
+
+/* ==========================================
+   EXTRAS (Remember me / Forgot)
+   ========================================== */
+
+.avauth_extras {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.avauth_check_label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 15px;
+  color: var(--text-secondary);
+  cursor: pointer;
+}
+
+.avauth_check_label input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--accent-primary);
+}
+
+.avauth_check_label a {
+  color: var(--accent-primary);
+  text-decoration: underline;
+}
+
+.avauth_forgot_link {
+  font-size: 15px;
+  color: var(--accent-primary);
+  transition: opacity 0.2s ease;
+}
+
+.avauth_forgot_link:hover {
+  opacity: 0.8;
+}
+
+/* ==========================================
+   SUBMIT BUTTON
+   ========================================== */
+
+.avauth_submit_btn {
+  width: 100%;
+  padding: 16px;
+  border-radius: var(--radius-full);
+  background-color: var(--accent-primary);
+  color: #ffffff;
+  font-size: 19px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.3s ease, transform 0.15s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.avauth_submit_btn:hover {
+  background-color: var(--accent-secondary);
+}
+
+.avauth_submit_btn:active {
+  transform: scale(0.97);
+}
+
+/* ==========================================
+   DIVIDER
+   ========================================== */
+
+.avauth_divider {
+  text-align: center;
+  position: relative;
+  margin: 24px 0;
+}
+
+.avauth_divider::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background-color: var(--border-light);
+}
+
+.avauth_divider span {
+  position: relative;
+  z-index: 1;
+  background-color: var(--bg-tertiary);
+  padding: 0 16px;
+  font-size: 15px;
+  color: var(--text-tertiary);
+}
+
+/* ==========================================
+   SOCIAL BUTTONS
+   ========================================== */
+
+.avauth_social_row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.avauth_social_btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 13px;
+  border: 1px solid var(--border-medium);
+  border-radius: var(--radius-md);
+  background-color: transparent;
+  color: var(--text-primary);
+  font-size: 17px;
+  cursor: pointer;
+  transition: border-color 0.25s ease, background-color 0.25s ease;
+}
+
+.avauth_social_btn:hover {
+  border-color: var(--accent-primary);
+  background-color: var(--accent-glow);
+}
+
+.avauth_social_btn i {
+  font-size: 18px;
+}
+
+/* ==========================================
+   SWITCH TEXT (Don't have account?)
+   ========================================== */
+
+.avauth_switch_text {
+  text-align: center;
+  margin-top: 24px;
+  font-size: 17px;
+  color: var(--text-secondary);
+}
+
+.avauth_switch_link {
+  color: var(--accent-primary);
+  font-weight: 600;
+  transition: opacity 0.2s ease;
+}
+
+.avauth_switch_link:hover {
+  opacity: 0.8;
+}
+
+/* ==========================================
+   STEP INDICATOR (Register)
+   ========================================== */
+
+.avauth_steps {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 28px;
+}
+
+.avauth_step {
+  width: 40px;
+  height: 3px;
+  border-radius: 2px;
+  background-color: var(--border-medium);
+  transition: background-color 0.3s ease;
+}
+
+.avauth_step_active {
+  background-color: var(--accent-primary);
+}
+
+.avauth_step_label {
+  font-size: 13px;
+  color: var(--text-tertiary);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  margin-left: 4px;
+}
+
+/* ==========================================
+   RESPONSIVE — TABLET
+   ========================================== */
+
+@media (max-width: 1024px) {
+  .avauth_visual {
+    width: 40%;
+  }
+
+  .avauth_form_panel {
+    width: 60%;
+  }
+}
+
+/* ==========================================
+   RESPONSIVE — MOBILE (hide visual panel)
+   ========================================== */
+
+@media (max-width: 768px) {
+  .avauth_shell {
+    flex-direction: column;
+  }
+
+  .avauth_visual {
+    display: none;
+  }
+
+  .avauth_form_panel {
+    width: 100%;
+    min-height: auto;
+    padding: 32px 24px;
+  }
+
+  .avauth_row {
+    grid-template-columns: 1fr;
+  }
+
+  .avauth_title {
+    font-size: 32px;
+  }
+
+  .avauth_social_row {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ==========================================
+   REDUCED MOTION
+   ========================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .avauth_input_wrap,
+  .avauth_field_input,
+  .avauth_submit_btn,
+  .avauth_social_btn,
+  .avauth_eye_btn,
+  .avauth_forgot_link,
+  .avauth_switch_link {
+    transition: none;
+  }
+
+  .avauth_submit_btn:active {
+    transform: none;
+  }
+
+  .avauth_field_label {
+    transition: none;
+  }
+}
