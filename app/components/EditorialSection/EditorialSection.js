@@ -33,7 +33,7 @@ export default function EditorialSection() {
 
                 <div className="avedit_right">
                     <video autoPlay muted loop playsInline className="avedit_video">
-                        <source src="/videos/editorial.mp4" type="video/mp4" />
+                        <source src="https://www.pexels.com/download/video/5699539/" type="video/mp4" />
                     </video>
                 </div>
             </div>

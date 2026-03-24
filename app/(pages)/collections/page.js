@@ -3,10 +3,10 @@ import Link from "next/link";
 import "./Collections.css";
 
 const collections = [
-    { title: "Summer Essence 2025", image: "/images/cat-women.jpg" },
-    { title: "Noir Edit", image: "/images/cat-men.jpg" },
-    { title: "The Minimal Drop", image: "/images/cat-essentials.jpg" },
-    { title: "Accessory Vault", image: "/images/cat-accessories.jpg" },
+    { title: "Summer Essence 2025", image: "https://burst.shopifycdn.com/photos/fashion-model-in-pink.jpg?width=373&format=pjpg&exif=0&iptc=0" },
+    { title: "Noir Edit", image: "https://images.pexels.com/photos/5264910/pexels-photo-5264910.jpeg" },
+    { title: "The Minimal Drop", image: "https://images.unsplash.com/photo-1642984120374-da83fef6bb20?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8N3x8YmxhY2slMjB3YXRjaHxlbnwwfHwwfHx8MA%3D%3D", link: "/collections" },
+    { title: "Accessory Vault", image: "https://images.unsplash.com/photo-1680690653166-1618c3bcdf51?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8N3x8QWNjZXNzb3JpZXMlMjBuZWNrbGFjZSUyMGRhcmt8ZW58MHx8MHx8fDA%3D" },
 ];
 
 export default function CollectionsPage() {
